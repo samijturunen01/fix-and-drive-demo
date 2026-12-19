@@ -58,7 +58,7 @@ Korjaamo `/korjaamo` · Yhteystiedot `/yhteystiedot` (form first) · Tietosuojas
 
 ## Current phase
 
-Phase 13 – Deployment (site complete, tests green, report PDF done).
+Phase 14 – Handover (deployed and verified live 19.12.2026).
 
 ## Completed
 
@@ -97,8 +97,7 @@ Wikimedia Commons public domain, used for identification only. Details: docs/ASS
 
 ## Deployment status
 
-See the table at the top. Deployment requires the repository variable `DEPLOY_ENABLED=true`
-and passes `npm run verify:deploy` (docs/DEPLOYMENT.md).
+Deployed 19.12.2026 with GitHub Actions (Pages source: GitHub Actions, repository variable `DEPLOY_ENABLED=true`; workflow run 50475882295: build + tests + verify:deploy + deploy all green). Live check: all 7 pages return 200, unknown URLs return the branded 404, `noindex, nofollow` present, no console errors at 1440 and 390 px, menu navigation opens pages at the top, form preselect and demo message work, no horizontal overflow.
 
 ## Next recommended action
 
