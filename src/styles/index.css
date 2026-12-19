@@ -13,7 +13,26 @@
  * in the project's own components.
  */
 @theme {
-  /* Customer design tokens, e.g. --color-brand: …; --font-display: …; */
+  /* Fix & Drive brand kit (docs/PROJECT_STATUS.md → Brand kit). Logo colours measured from the
+     original logo (fixdrive.fi): black #231F20, red #E91B24 (bar) / #EE1C25 (script), gradient end
+     #870B0E, white. Neutrals are tinted toward the logo black and red. */
+  --color-red: #e91b24; /* logo: AUTOKORJAAMO bar */
+  --color-red-script: #ee1c25; /* logo: Kyllönen script */
+  --color-red-deep: #870b0e; /* logo: bottom of the bar gradient – red text on light backgrounds */
+  --color-red-glow: #ff5a4f; /* derived: red text on dark backgrounds (5.3:1 on ink) */
+  --color-ink: #231f20; /* logo: outline black */
+  --color-ink-2: #2d2829; /* derived surface on dark */
+  --color-ink-3: #3b3536; /* derived lines on dark */
+  --color-ink-soft: #564f50; /* derived secondary text on light (7.3:1 on paper) */
+  --color-steel: #b1b0b0; /* logo: car shading grey */
+  --color-paper: #f6f3f2; /* tinted white base */
+  --color-paper-2: #ece7e5; /* tinted section background */
+  --color-white: #ffffff;
+
+  --font-sans: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, 'Segoe UI', Arial, sans-serif;
+
+  --ease-drive: cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
 @layer base {
@@ -289,4 +308,319 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* ───────────────────────── Fix & Drive design system ───────────────────────── */
+@layer base {
+  html {
+    background: var(--color-ink);
+    --header-offset: 4.5rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-stretch: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Display type echoes the wordmark: heavy, slightly wide, italic grotesque. */
+  h1,
+  h2,
+  h3,
+  .display {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 820;
+    font-stretch: 108%;
+    letter-spacing: -0.012em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  h3 {
+    font-weight: 760;
+    font-stretch: 104%;
+    line-height: 1.12;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-red);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-red);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  /* Eyebrow: the logo's red AUTOKORJAAMO bar – slanted, with the bar's gradient and black outline. */
+  .tag {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    padding: 0.28em 0.85em 0.24em;
+    font-style: italic;
+    font-weight: 760;
+    font-stretch: 105%;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .tag::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: skewX(-14deg);
+    background: linear-gradient(to bottom, var(--color-red) 0%, var(--color-red) 58%, var(--color-red-deep) 100%);
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+  .tag-plain::before {
+    box-shadow: none;
+  }
+
+  /* Buttons: rectangular element (focus ring stays visible), slanted face drawn behind the label. */
+  .btn {
+    --btn-bg: var(--color-red);
+    --btn-fg: #fff;
+    --btn-edge: var(--color-ink);
+    --btn-hover: var(--color-red-deep);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+    padding: 0.7rem 1.45rem;
+    font-style: italic;
+    font-weight: 760;
+    font-stretch: 104%;
+    font-size: 1.02rem;
+    line-height: 1.15;
+    color: var(--btn-fg);
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0 0.2rem;
+    z-index: -1;
+    transform: skewX(-12deg);
+    background: var(--btn-bg);
+    box-shadow: inset 0 0 0 2px var(--btn-edge);
+    transition:
+      background-color 0.2s,
+      transform 0.25s var(--ease-drive);
+  }
+  .btn:hover::before {
+    background: var(--btn-hover);
+    transform: skewX(-12deg) translateX(2px);
+  }
+  .btn svg {
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease-drive);
+  }
+  .btn:hover svg.arrow {
+    transform: translateX(3px);
+  }
+  .btn-primary {
+    --btn-edge: var(--color-red);
+  }
+  .btn-on-dark {
+    --btn-edge: var(--color-red);
+  }
+  .btn-ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-ink);
+    --btn-edge: var(--color-ink);
+    --btn-hover: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    color: #fff;
+  }
+  .btn-ghost-light {
+    --btn-bg: rgb(35 31 32 / 0.35);
+    --btn-fg: #fff;
+    --btn-edge: rgb(255 255 255 / 0.85);
+    --btn-hover: #fff;
+  }
+  .btn-ghost-light:hover {
+    color: var(--color-ink);
+  }
+  .btn-white {
+    --btn-bg: #fff;
+    --btn-fg: var(--color-ink);
+    --btn-edge: #fff;
+    --btn-hover: var(--color-paper-2);
+  }
+
+  .link {
+    color: var(--color-red-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .link:hover {
+    color: var(--color-ink);
+  }
+  .link-light {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--color-red-glow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .link-light:hover {
+    color: var(--color-red-glow);
+  }
+
+  /* Price figure: never wraps. */
+  .price {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 820;
+    font-stretch: 106%;
+    white-space: nowrap;
+  }
+
+  /* Image label for illustrative stock photos. */
+  .stock-label {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.1rem 0.45rem;
+    background: rgb(35 31 32 / 0.78);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* Scroll reveal (useReveal): only with JavaScript; content is visible without it. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s var(--ease-drive),
+      transform 0.7s var(--ease-drive);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* Image reveal: a slanted red wipe uncovers the photo (decorative layer only). */
+  .js [data-wipe] {
+    position: relative;
+  }
+  .js [data-wipe]::after {
+    content: '';
+    position: absolute;
+    inset: 0 -12%;
+    z-index: 2;
+    background: linear-gradient(100deg, var(--color-ink) 0 46%, var(--color-red) 46% 54%, transparent 54%);
+    background-size: 260% 100%;
+    background-position: 0 0;
+    pointer-events: none;
+    transition: background-position 0.95s var(--ease-drive);
+  }
+  .js [data-wipe].is-in::after {
+    background-position: 100% 0;
+  }
+}
+
+/* ───────────── Signature hero moment "Iltavuoro alkaa" (html.intro only, ≤ 1.5 s) ─────────────
+   The workshop's fluorescent tubes flicker on, then the roofline of the logo's car draws itself in
+   red. Decorative layers only: the H1, the text, the CTAs and the navigation never move or hide. */
+.hero-lights {
+  opacity: 0;
+  background: #0c0a0b;
+}
+.hero-roofline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+html.intro .hero-lights {
+  animation: hero-lights 1.05s linear both;
+}
+html.intro .hero-roofline path {
+  animation: hero-roofline 0.95s var(--ease-drive) 0.5s both;
+}
+html.intro .hero-tube {
+  animation: hero-tube 1.05s linear both;
+}
+@keyframes hero-lights {
+  0% {
+    opacity: 0.86;
+  }
+  16% {
+    opacity: 0.86;
+  }
+  20% {
+    opacity: 0.3;
+  }
+  25% {
+    opacity: 0.78;
+  }
+  33% {
+    opacity: 0.18;
+  }
+  38% {
+    opacity: 0.6;
+  }
+  52% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes hero-tube {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.1;
+  }
+  33% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0.3;
+  }
+  52%,
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes hero-roofline {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }

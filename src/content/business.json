@@ -1,7 +1,7 @@
 {
-  "legalName": "",
-  "businessId": "",
-  "phone": "",
-  "email": "",
-  "address": { "street": "", "postalCode": "", "city": "", "country": "FI" }
+  "legalName": "Fix & Drive Oy",
+  "businessId": "3476865-9",
+  "phone": "040 567 6802",
+  "email": "fixdrive.kyllonen@gmail.com",
+  "address": { "street": "Hirviseläntie 6", "postalCode": "80780", "city": "Kontioniemi", "country": "FI" }
 }

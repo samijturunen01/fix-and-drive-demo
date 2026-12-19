@@ -1,1 +1,169 @@
-{}
+{
+  "hero": {
+    "width": 2880,
+    "height": 2136,
+    "widths": [
+      960,
+      1280,
+      1600,
+      1920,
+      2400,
+      2880
+    ],
+    "fallback": 960
+  },
+  "hero-phone": {
+    "width": 1000,
+    "height": 1129,
+    "widths": [
+      480,
+      640,
+      800,
+      1000
+    ],
+    "fallback": 800
+  },
+  "korjaamo-nostin": {
+    "width": 1280,
+    "height": 1360,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "rengas-kylki": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      480,
+      720,
+      960,
+      1200
+    ],
+    "fallback": 960
+  },
+  "rengas-kylki-vaaka": {
+    "width": 1280,
+    "height": 833,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "band-huolto": {
+    "width": 2400,
+    "height": 1200,
+    "widths": [
+      960,
+      1280,
+      1600,
+      1920,
+      2400
+    ],
+    "fallback": 960
+  },
+  "band-huolto-phone": {
+    "width": 960,
+    "height": 1188,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "band-renkaat": {
+    "width": 2400,
+    "height": 1200,
+    "widths": [
+      960,
+      1280,
+      1600,
+      1920,
+      2400
+    ],
+    "fallback": 960
+  },
+  "band-renkaat-phone": {
+    "width": 960,
+    "height": 1153,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "svc-alusta": {
+    "width": 1280,
+    "height": 853,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "svc-jarrut": {
+    "width": 1280,
+    "height": 853,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "svc-jakohihna": {
+    "width": 1280,
+    "height": 853,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "svc-diagnostiikka": {
+    "width": 1280,
+    "height": 853,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "svc-oljynvaihto": {
+    "width": 1280,
+    "height": 853,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "svc-valot": {
+    "width": 1280,
+    "height": 845,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "fallback": 960
+  }
+}

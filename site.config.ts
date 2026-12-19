@@ -118,28 +118,28 @@ export const site = {
   locales: ['fi'],
   deployment: {
     repository: 'fix-and-drive-demo',
-    githubOwner: '',
+    githubOwner: 'samijturunen01',
     productionUrl: '',
   },
   business: {
     // legalName, businessId, phone, email and address: src/content/business.json (TALOS-managed facts)
     ...businessFacts,
-    areaServed: [],
-    sameAs: [],
-    schemaType: 'LocalBusiness',
+    areaServed: ['Kontiolahti', 'Kontioniemi', 'Lehmo', 'Joensuu'],
+    sameAs: ['https://www.facebook.com/profile.php?id=61566368592678', 'https://www.instagram.com/fixanddrive_autokorjaamo/'],
+    schemaType: 'AutoRepair',
   },
   seo: {
-    titleTemplate: '%s | Fix & Drive Oy',
-    ogImage: '',
-    ogImageAlt: '',
+    titleTemplate: '%s | Fix & Drive – autokorjaamo Kontioniemi',
+    ogImage: 'og.jpg',
+    ogImageAlt: 'Fix & Drive Autokorjaamo Kyllönen – huollot, korjaukset ja rengastyöt Kontioniemessä',
   },
   forms: {
     captchaAction: 'contact',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-19',
     retention: {},
-    embeds: [],
+    embeds: ['google-maps'],
   },
   integrations: {
     analytics: { selected: false, provider: 'ga4' },
@@ -147,6 +147,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['archivo-latin-wdth-italic', 'archivo-latin-wdth-normal'],
   },
 } satisfies SiteConfig as SiteConfig
